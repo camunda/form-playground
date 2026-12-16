@@ -240,10 +240,13 @@ As soon as you are set up, clone the project and execute
 
 ```
 npm install
+
+# build the library and run all tests
+npm run all
+
+# spin up a single local playground instance
 npm start
 ```
-
-Run `npm run lint` to check the source, example, build scripts, and tests with the shared [bpmn.io ESLint presets](https://github.com/bpmn-io/eslint-plugin-bpmn-io).
 
 ## License
 
