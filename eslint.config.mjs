@@ -1,40 +1,18 @@
-
+import { defineConfig, globalIgnores } from 'eslint/config';
 import bpmnIoPlugin from 'eslint-plugin-bpmn-io';
 
-const files = {
-  test: [ 'test/**/*.js' ],
-  build: [ 'tasks/**/*.mjs', ],
-  browser: [ 'src/**/*.js' ],
-};
-
-export default [
+export default defineConfig([
+  globalIgnores([ '**/public/', '**/dist/', 'coverage/', 'tasks/.linked-dependencies/' ]),
   {
-    ignores: [ '**/public', '**/dist' ],
+    files: [ '*.{js,mjs}', 'example/*.js', 'tasks/**/*.mjs' ],
+    extends: bpmnIoPlugin.configs.node
   },
-  ...bpmnIoPlugin.configs.browser.map(config => {
-    return {
-      ...config,
-      files: files.browser
-    };
-  }),
-  ...bpmnIoPlugin.configs.node.map(config => {
-    return {
-      ...config,
-      files: files.build
-    };
-  }),
-  ...bpmnIoPlugin.configs.mocha.map((config) => {
-    return {
-      ...config,
-      files: files.test,
-    };
-  }),
   {
-    languageOptions: {
-      globals: {
-        sinon: true,
-      },
-    },
-    files: files.test,
+    files: [ 'src/**/*.js', 'example/src/**/*.js', 'test/**/*.js' ],
+    extends: bpmnIoPlugin.configs.browser
   },
-];
+  {
+    files: [ 'test/**/*.js' ],
+    extends: bpmnIoPlugin.configs.mocha
+  }
+]);
