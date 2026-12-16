@@ -240,6 +240,11 @@ As soon as you are set up, clone the project and execute
 
 ```
 npm install
+
+# build the library and run all tests
+npm run all
+
+# spin up a single local playground instance
 npm start
 ```
 

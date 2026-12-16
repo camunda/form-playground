@@ -1,3 +1,5 @@
+/* global process -- Injected by webpack for the branch name. */
+
 import {
   CamundaFormPlayground
 } from '@camunda/form-playground';
