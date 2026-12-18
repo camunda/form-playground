@@ -48,7 +48,7 @@
   ],
   "license": "MIT",
   "overrides": {
-    "preact": "10.29.8"
+    "preact": "11.3.0"
   },
   "dependencies": {
     "classnames": "^2.5.1",
