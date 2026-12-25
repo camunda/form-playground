@@ -86,7 +86,7 @@
     "mocha-test-container-support": "^0.2.0",
     "npm-run-all2": "^9.0.0",
     "qs": "^6.14.1",
-    "rollup": "^4.57.1",
+    "rollup": "^5.0.0",
     "rollup-plugin-copy": "^3.5.0",
     "rollup-plugin-css-only": "^4.5.5",
     "rollup-plugin-svg": "^2.0.0",
